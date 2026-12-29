@@ -5,7 +5,7 @@ from operator import add as add_message
 
 from langgraph.graph import StateGraph, END
 from langchain.chat_models import init_chat_model
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_chroma import Chroma
@@ -16,7 +16,7 @@ from langchain_huggingface import HuggingFaceEmbeddings
 load_dotenv()
 
 
-llm = init_chat_model(model="gemma2-9b-it", model_provider="groq", temperature = 0)
+llm = init_chat_model(model="openai/gpt-oss-120b", model_provider="groq", temperature = 0)
 
 
 # Add this after your llm initialization
@@ -24,7 +24,7 @@ embeddings = HuggingFaceEmbeddings(
     model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
 
-pdf_path = "Kumar Sahani-Resume.pdf"
+pdf_path = "sample_report.pdf"
 
 if not os.path.exists(pdf_path):
     raise FileNotFoundError(f"PDF file not found: {pdf_path}")
@@ -46,8 +46,8 @@ text_splitter = RecursiveCharacterTextSplitter(
 
 pages_split = text_splitter.split_documents(pages)
 
-persist_directory = "/Users/kumarsahani/Desktop/Courses/LangGraph/AI/"
-collection_name = "resume"
+persist_directory = "chroma_db"
+collection_name = "sample_report"
 
 if not os.path.exists(persist_directory):
     os.makedirs(persist_directory)
@@ -73,7 +73,7 @@ retriever = vectorstore.as_retriever(
 @tool
 def retriever_tool(query: str) -> str:
     """
-    This tool searches and returns the information from the Stock Market Performance 2024 document.
+    This tool searches and returns the information from the Bluefin Bikes 2024 annual report.
     """
 
     docs = retriever.invoke(query)
@@ -103,8 +103,8 @@ def should_continue(state: AgentState):
 
 
 system_prompt = """
-You are an intelligent AI assistant who answers questions about Stock Market Performance in 2024 based on the PDF document loaded into your knowledge base.
-Use the retriever tool available to answer questions about the stock market performance data. You can make multiple calls if needed.
+You are an intelligent AI assistant who answers questions about the Bluefin Bikes 2024 annual report based on the PDF document loaded into your knowledge base.
+Use the retriever tool available to answer questions about the report. You can make multiple calls if needed.
 If you need to look up some information before asking a follow up question, you are allowed to do that!
 Please always cite the specific parts of the documents you use in your answers.
 """

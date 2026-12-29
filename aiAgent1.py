@@ -17,7 +17,7 @@ def process(state: AgentState) -> AgentState:
 
     client = Groq()
     completion = client.chat.completions.create(
-        model="gemma2-9b-it",
+        model="openai/gpt-oss-120b",
         messages=[
             {
                 "role": "user",

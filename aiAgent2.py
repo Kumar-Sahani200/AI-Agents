@@ -15,7 +15,7 @@ class AgentState(TypedDict):
 def processNode(state: AgentState) -> AgentState:
     """ This process node is responsible for sending the message to the LLM and updating the state. while maintating the conversation history. """
 
-    llm = init_chat_model(model="gemma2-9b-it", model_provider="groq")
+    llm = init_chat_model(model="openai/gpt-oss-120b", model_provider="groq")
 
     response = llm.invoke(state["message"])
 

@@ -38,7 +38,7 @@ def divide_nums(a: int, b: int) -> int:
 tools = [add_nums, subtract_nums, multiply_nums, divide_nums]
 
 # initialize the chat model
-llm = init_chat_model(model="gemma2-9b-it", model_provider="groq").bind_tools(tools)
+llm = init_chat_model(model="openai/gpt-oss-120b", model_provider="groq").bind_tools(tools)
 
 # creating the process node
 def model_calls(state: AgentState) -> AgentState:

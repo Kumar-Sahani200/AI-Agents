@@ -1,1 +1,9 @@
 .env
+__pycache__/
+.venv/
+
+# Written by the agents when they run
+chroma_db/
+*.sqlite3
+*.txt
+!requirements.txt

@@ -1,0 +1,13 @@
+langgraph
+langchain
+langchain-core
+langchain-groq
+langchain-openai
+langchain-community
+langchain-chroma
+langchain-huggingface
+langchain-text-splitters
+sentence-transformers
+groq
+pypdf
+python-dotenv

@@ -50,7 +50,7 @@ def save(filename: str):
 
 tools = [update, save]
 
-llm = init_chat_model(model="gemma2-9b-it", model_provider="groq").bind_tools(tools)
+llm = init_chat_model(model="openai/gpt-oss-120b", model_provider="groq").bind_tools(tools)
 
 
 
